@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حارة سبأ - نظام إدارة بيانات المواطنين</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1f1c2c, #928dab);
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            width: 350px;
+        }
+        h1 { margin-bottom: 5px; font-size: 28px; }
+        p { font-size: 14px; color: #e0e0e0; margin-bottom: 25px; }
+        .btn-query { background: linear-gradient(135deg, #f5af19, #f12717); color: white; }
+        .btn-primary { background: linear-gradient(135deg, #43e97b, #38f9d7); color: #0f0c29; }
+        .btn-admin { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+        .btn-secondary { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); color: #333; }
+        a {
+            display: block;
+            text-decoration: none;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        a:hover { transform: scale(1.03); }
+        .footer { margin-top: 20px; color: rgba(255,255,255,0.4); font-size: 11px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="logo">🏠</div>
+        <h1>حارة سبأ</h1>
+        <p>نظام إدارة بيانات المواطنين<br>اختر نوع الخدمة أو المستخدم:</p>
+        
+        <a href="citizen_form.html" class="btn-query">🔍 استعلام عن مواطن / طباعة بطاقة</a>
+        <a href="citizen_mobile.html" class="btn-primary">📲 مختص - إدخال بيانات</a>
+        <a href="admin_login.html" class="btn-admin">🔐 مسؤول النظام</a>
+        <a href="setup.html" class="btn-secondary">⚙️ الإعدادات</a>
+        
+        <div class="footer">© 2026 حارة سبأ</div>
+    </div>
+</body>
+</html>

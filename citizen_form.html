@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استمارة تسجيل البيانات الشاملة - حارة سبأ</title>
+    <style>
+        body { background: linear-gradient(135deg, #1f1c2c, #928dab); color: white; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+        .container { background: rgba(255, 255, 255, 0.1); padding: 25px; border-radius: 15px; backdrop-filter: blur(10px); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); width: 100%; max-width: 800px; margin: 20px auto; }
+        h2 { text-align: center; margin-bottom: 25px; font-size: 26px; color: #43e97b; }
+        .media-flex-group { display: flex; justify-content: space-around; align-items: flex-start; flex-wrap: wrap; background: rgba(0, 0, 0, 0.2); padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 1px dashed rgba(255, 255, 255, 0.3); gap: 15px; }
+        .media-block { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 250px; }
+        .preview-box { width: 140px; height: 150px; border: 2px solid #43e97b; border-radius: 8px; display: flex; justify-content: center; align-items: center; background: #2c2536; overflow: hidden; margin-bottom: 10px; }
+        .preview-box img, .preview-box video { width: 100%; height: 100%; object-fit: cover; }
+        #reader { width: 100%; max-width: 280px; background: #2c2536; border: 2px solid #f5af19 !important; border-radius: 8px; overflow: hidden; }
+        .btn-photo { background: rgba(255, 255, 255, 0.15); color: white; border: 1px solid rgba(255, 255, 255, 0.3); padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold; transition: all 0.2s; }
+        .btn-photo:hover { background: #43e97b; color: #0f0c29; }
+        .btn-orange { background: #f5af19; color: black; border: none; }
+        .btn-orange:hover { background: #ffc107; color: black; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .form-group { text-align: right; }
+        .form-group.full-width { grid-column: span 2; }
+        label { display: block; margin-bottom: 5px; font-size: 14px; color: #e0e0e0; font-weight: bold; }
+        input, select, textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.3); color: white; box-sizing: border-box; font-size: 15px; text-align: right; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #43e97b; }
+        .btn-submit { background: linear-gradient(135deg, #43e97b, #38f9d7); color: #0f0c29; border: none; padding: 14px; width: 100%; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; margin-top: 20px; transition: transform 0.2s; }
+        .btn-submit:hover { transform: scale(1.02); }
+        .btn-back { display: block; text-align: center; text-decoration: none; color: #a1c4fd; font-size: 14px; margin-top: 15px; }
+        @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } .form-group.full-width { grid-column: span 1; } .media-flex-group { flex-direction: column; align-items: center; } }
+    </style>
+    <script src="https://gstatic.com"></script>
+    <script src="https://gstatic.com"></script>
+    <script src="https://unpkg.com" type="text/javascript"></script>
+</head>
+<body>
+    <div class="container">
+        <h2>📝 استمارة تسجيل بيانات المواطنين الشاملة</h2>
+        <form id="comprehensiveForm">
+            <div class="media-flex-group">
+                <div class="media-block">
+                    <label style="margin-bottom: 8px; color: #43e97b;">📸 الصورة الشخصية:</label>
+                    <div class="preview-box" id="previewBox"><span id="photoPlaceholder" style="font-size:12px;color:#aaa;">لا توجد صورة</span></div>
+                    <div style="display:flex; gap: 8px;">
+                        <button type="button" class="btn-photo" onclick="startCamera()">📷 الكاميرا</button>
+                        <button type="button" class="btn-photo btn-orange" onclick="capturePhoto()" id="snapBtn" style="display:none;">📸 التقاط</button>
+                        <label class="btn-photo" style="margin:0;cursor:pointer;">📂 ملف <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="loadImage(event)"></label>
+                    </div>
+                </div>
+                <div class="media-block">
+                    <label style="margin-bottom: 8px; color: #f5af19;">🔍 ماسح البطاقات التلقائي:</label>
+                    <div id="reader"></div>
+                    <div style="margin-top: 10px;"><button type="button" class="btn-photo btn-orange" onclick="startScanner()">⚡ تشغيل الماسح</button></div>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group"><label>🏡 اسم الحارة:</label><input type="text" id="neighborhood" value="حارة سبأ" readonly style="background:rgba(255,255,255,0.05);color:#43e97b;font-weight:bold;"></div>
+                <div class="form-group"><label>✍️ اسم المختص:</label><input type="text" id="agentName" required placeholder="أدخل اسم المختص"></div>
+                <div class="form-group"><label>👤 الاسم الكامل للمواطن:</label><input type="text" id="fullName" required placeholder="سيُملأ آلياً أو يدوياً"></div>
+                <div class="form-group"><label>🆔 نوع الهوية:</label><input type="text" id="idType" placeholder="سيُملأ آلياً أو يدوياً"></div>
+                <div class="form-group"><label>💳 رقم البطاقة / الهوية:</label><input type="number" id="nationalId" required placeholder="سيُملأ آلياً أو يدوياً"></div>
+                <div class="form-group"><label>📱 رقم التلفون:</label><input type="tel" id="phone" required placeholder="7xxxxxxxx"></div>
+                <div class="form-group"><label>👩‍❤️‍👨 اسم الزوجة:</label><input type="text" id="wifeName" placeholder="أدخل اسم الزوجة"></div>
+                <div class="form-group"><label>👦 عدد الذكور:</label><input type="number" id="maleCount" value="0"></div>
+                <div class="form-group"><label>👧 عدد الإناث:</label><input type="number" id="femaleCount" value="0"></div>
+                <div class="form-group"><label>🏛️ المحافظة:</label><input type="text" id="governorate" placeholder="سيُملأ آلياً أو يدوياً"></div>
+                <div class="form-group"><label>🏙️ المديرية:</label><input type="text" id="district" placeholder="سيُملأ آلياً أو يدوياً"></div>
+                <div class="form-group"><label>🗺️ العزلة:</label><input type="text" id="subDistrict" placeholder="سيُملأ آلياً أو يدوياً"></div>
+                <div class="form-group"><label>🏡 القرية:</label><input type="text" id="village" placeholder="أدخل اسم القرية"></div>
+                <div class="form-group"><label>🏠 رقم البيت:</label><input type="text" id="houseNumber" placeholder="أدخل رقم البيت"></div>
+                <div class="form-group"><label>🏢 رقم الشقة:</label><input type="text" id="apartmentNumber" placeholder="أدخل رقم الشقة"></div>
+                <div class="form-group"><label>💰 إيجار الشقة:</label><input type="text" id="rentAmount" placeholder="مبلغ الإيجار إن وجد"></div>
+                <div class="form-group full-width"><label>📝 ملاحظة:</label><textarea id="notes" rows="3" placeholder="أدخل أي ملاحظات إضافية هنا..."></textarea></div>
+            </div>
+
+            <button type="submit" class="btn-submit">💾 حفظ البيانات الشاملة في Firebase</button>
+            <a href="index.html" class="btn-back">⬅️ العودة للرئيسية</a>
+        </form>
+    </div>
+
+    <script>
+        let base64ImageData = ""; let videoStream = null; let html5QrcodeScanner = null;
+        function startScanner() {
+            if (html5QrcodeScanner) { html5QrcodeScanner.clear(); }
+            html5QrcodeScanner = new Html5Qrcode("reader");
+            html5QrcodeScanner.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 250, height: 150 } }, (decodedText) => {
+                try {
+                    let dataParts = [];
+                    if (decodedText.includes(",")) dataParts = decodedText.split(",");
+                    else if (decodedText.includes("-")) dataParts = decodedText.split("-");
+                    else if (decodedText.includes("|")) dataParts = decodedText.split("|");
+                    else dataParts = decodedText.split(" ");
+                    if (dataParts.length >= 3) {
+                        document.getElementById("fullName").value = dataParts[0].trim();
+                        document.getElementById("nationalId").value = dataParts[1].replace(/\D/g, "").trim();
+                        document.getElementById("governorate").value = dataParts[2].trim();
+                        if(dataParts[3]) document.getElementById("district").value = dataParts[3].trim();
+                        if(dataParts[4]) document.getElementById("subDistrict").value = dataParts[4].trim();
+                        if(dataParts[5]) document.getElementById("idType").value = dataParts[5].trim();
+                        alert("🎉 تم قراءة وتعبئة الخانات تلقائياً!");
+                    } else {
+                        document.getElementById("nationalId").value = decodedText.replace(/\D/g, "");
+                        alert("⚠️ تم قراءة رقم الهوية فقط وضعه في خانته المحددة.");
+                    }
+                } catch (e) { document.getElementById("nationalId").value = decodedText; }
+                html5QrcodeScanner.stop();
+            }).catch(err => { alert("خطأ في الماسح: " + err.message); });
+        }
+        function startCamera() {
